@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>heyyyyyyyyyyyyyy 
+  its haris baloch use this website for free and be safe from fake links mails 
+</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#020617;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  background:#0f172a;
+  padding:15px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+nav button:hover{
+  color:#38bdf8;
+}
+
+/* PAGES */
+.page{
+  display:none;
+  text-align:center;
+  margin-top:80px;
+}
+
+.active{
+  display:block;
+}
+
+/* CARD */
+.card{
+  background:#111827;
+  padding:25px;
+  width:320px;
+  margin:auto;
+  border-radius:12px;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+input{
+  width:90%;
+  padding:10px;
+  margin:10px;
+  border-radius:8px;
+  border:none;
+}
+
+button.action{
+  background:#22c55e;
+  border:none;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.result{
+  margin-top:10px;
+  font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('link')">Link Check</button>
+  <button onclick="showPage('pass')">Password</button>
+  <button onclick="showPage('email')">Email</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <h1>🛡️ Cyber Security Suite</h1>
+  <p>heyyyyyyyyyyyyyy 
+  its haris baloch use this website for free and be safe from fake links mails </p>
+</div>
+
+<!-- LINK PAGE -->
+<div id="link" class="page">
+  <div class="card">
+    <h3>🔗 Link Analyzer</h3>
+    <input id="linkInput" placeholder="Enter link">
+    <button class="action" onclick="checkLink()">Check</button>
+    <p class="result" id="linkResult"></p>
+  </div>
+</div>
+
+<!-- subscribe for more good expiriens -->
+<div id="link" class="page">
+  <div class="card">
+    <h3>🔗 Link Analyzer</h3>
+    <input id="linkInput" placeholder="Enter link">
+    <button class="action" onclick="checkLink()">Check</button>
+    <p class="result" id="linkResult"></p>
+  </div>
+</div>
+
+<!-- PASSWORD PAGE -->
+<div id="pass" class="page">
+  <div class="card">
+    <h3>🔐 Password Strength</h3>
+    <input id="passInput" placeholder="Enter password">
+    <button class="action" onclick="checkPass()">Check</button>
+    <p class="result" id="passResult"></p>
+  </div>
+</div>
+
+<!-- EMAIL PAGE -->
+<div id="email" class="page">
+  <div class="card">
+    <h3>📧 Email Checker</h3>
+    <input id="emailInput" placeholder="Enter email">
+    <button class="action" onclick="checkEmail()">Check</button>
+    <p class="result" id="emailResult"></p>
+  </div>
+</div>
+
+<script>
+
+// PAGE SWITCH
+function showPage(page){
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p => p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+}
+
+// LINK CHECK
+function checkLink(){
+  let link = document.getElementById("linkInput").value.toLowerCase();
+  let score = 0;
+
+  if(link.includes("http://")) score+=2;
+  if(link.includes("@")) score+=2;
+  if(link.includes("login") || link.includes("verify")) score+=2;
+  if(link.length>50) score+=1;
+
+  let result = score>=5 ? "❌ High Risk" :
+               score>=3 ? "⚠️ Medium Risk" :
+               "✅ Safe";
+
+  document.getElementById("linkResult").innerText = result;
+}
+
+// PASSWORD
+function checkPass(){
+  let pass = document.getElementById("passInput").value;
+  let score = 0;
+
+  if(pass.length>=8) score++;
+  if(/[A-Z]/.test(pass)) score++;
+  if(/[0-9]/.test(pass)) score++;
+  if(/[@#$%^&*]/.test(pass)) score++;
+
+  let msg = ["Weak","Medium","Strong","Very Strong","Ultra"];
+  document.getElementById("passResult").innerText = msg[score];
+}
+
+// EMAIL
+function checkEmail(){
+  let email = document.getElementById("emailInput").value;
+
+  if(email.includes("@gmail.com"))
+    document.getElementById("emailResult").innerText="✅ Trusted";
+  else if(email.includes("@"))
+    document.getElementById("emailResult").innerText="⚠️ Unknown";
+  else
+    document.getElementById("emailResult").innerText="❌ Invalid";
+}
+
+</script>
+
+</body>
+</html>
